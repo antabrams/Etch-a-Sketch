@@ -66,8 +66,6 @@ addBtn.addEventListener("click", () => {
         "16"
     ));
 
-    console.log(gridSize);
-
     if (isNaN(gridSize) || gridSize < 1 || !Number.isInteger(gridSize)) {
 
         alert("Please enter a valid positive whole number!");
@@ -123,19 +121,22 @@ outerContainer.addEventListener("mouseover", (e) => {
 const contentDiv = document.createElement('div');
 const headerDiv = document.createElement('div');
 const buttonDiv = document.createElement('div');
+const optionsDiv = document.createElement('div');
 
 const welcomeText = document.createElement('h1');
 const informationText = document.createElement('h3');
 const buttonInformationText = document.createElement('h3');
 const randomBtn = document.createElement('button');
 const darkenButton = document.createElement('button');
+const regularButton = document.createElement('button');
 
 // Add values to the elements
-welcomeText.textContent = 'Welcome to Etch-a-sketch!';
+welcomeText.textContent = "Welcome to Etch-a-sketch!";
 informationText.textContent = "Move your mouse over the grid to create a drawing!";
 buttonInformationText.textContent = "Color modes:";
 randomBtn.textContent = "Random Colors";
 darkenButton.textContent = "Darkened Colors";
+regularButton.textContent =  "Regular Color";
 // Add everything to the appropriate div
 headerDiv.appendChild(welcomeText);
 headerDiv.appendChild(informationText);
@@ -144,10 +145,15 @@ headerDiv.appendChild(buttonDiv);
 
 buttonDiv.appendChild(randomBtn);
 buttonDiv.appendChild(darkenButton);
+buttonDiv.appendChild(regularButton);
+
+optionsDiv.appendChild(addBtn);
 
 contentDiv.appendChild(headerDiv);
 contentDiv.appendChild(buttonDiv);
-contentDiv.appendChild(addBtn);
+
+contentDiv.appendChild(optionsDiv)
+
 contentDiv.appendChild(outerContainer);
 
 contentDiv.style.border = '2px solid rgba(255, 255, 255, 0.35)'
@@ -166,6 +172,11 @@ headerDiv.style.color = 'white';
 headerDiv.style.display = 'flex';
 headerDiv.style.flexDirection = 'column';
 headerDiv.style.gap = '16px';
+
+
+// Add styling for options container
+optionsDiv.style.display = 'flex';
+optionsDiv.style.gap = '16px';
 
 // Add styling for the buttons
 randomBtn.style.padding = '7px'
@@ -187,9 +198,17 @@ addBtn.style.color = 'white';
 addBtn.style.border = '2px solid rgba(255, 255, 255, 0.35)'
 addBtn.style.borderRadius = '6px'
 
+//
+regularButton.style.padding = '7px'
+regularButton.style.backgroundColor = 'rgba(107, 107, 107, 0.52)'
+regularButton.style.color = 'white';
+regularButton.style.border = '2px solid rgba(255, 255, 255, 0.35)'
+regularButton.style.borderRadius = '6px'
+
 buttonDiv.style.display = 'flex'
 buttonDiv.style.gap = '10px'
 
+// Random button functionality
 randomBtn.addEventListener("click", () => {
   outerContainer.addEventListener("mouseover", (e) => {
     const randomRGBValue1 = Math.floor(Math.random() * 255);
@@ -201,6 +220,25 @@ randomBtn.addEventListener("click", () => {
   });
 })
 
-// Random button functionality
+// Darkening button functionality
+darkenButton.addEventListener("click", () => {
+  let opacityPercentage = 0;
+
+  outerContainer.addEventListener("mouseover", (e) => {
+    if (e.target.classList.contains('square')) {
+      opacityPercentage += 0.1;
+      e.target.style.backgroundColor = `rgba(0, 0, 0, ${opacityPercentage})`
+    }
+  });
+})
+
+// Regular Color functionality
+regularButton.addEventListener("click", () => {
+  outerContainer.addEventListener("mouseover", (e) => {
+    if (e.target.classList.contains('square')) {
+      e.target.style.backgroundColor = "black";
+    }
+  });
+})
 
 document.body.appendChild(contentDiv)
