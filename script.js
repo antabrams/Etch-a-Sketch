@@ -113,13 +113,11 @@ addBtn.addEventListener("click", () => {
 });
 
 // Hover functionality
+
 outerContainer.addEventListener("mouseover", (e) => {
-
-    if (e.target.classList.contains('square')) {
-        e.target.style.backgroundColor = 'black';
-    }
-
-});
+    e.target.style.backgroundColor = 'black';
+  }
+);
 
 // Create elements for information about the project
 const contentDiv = document.createElement('div');
@@ -192,6 +190,17 @@ addBtn.style.borderRadius = '6px'
 buttonDiv.style.display = 'flex'
 buttonDiv.style.gap = '10px'
 
+randomBtn.addEventListener("click", () => {
+  outerContainer.addEventListener("mouseover", (e) => {
+    const randomRGBValue1 = Math.floor(Math.random() * 255);
+    const randomRGBValue2 = Math.floor(Math.random() * 255);
+    const randomRGBValue3 = Math.floor(Math.random() * 255);
+    if (e.target.classList.contains('square')) {
+        e.target.style.backgroundColor = `rgb(${randomRGBValue1}, ${randomRGBValue2}, ${randomRGBValue3})`;
+    }
+  });
+})
 
+// Random button functionality
 
 document.body.appendChild(contentDiv)
