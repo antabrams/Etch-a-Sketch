@@ -7,6 +7,11 @@ const gridLength = 16;
 
 document.body.style.width = '100vw';
 document.body.style.height = '100vh';
+document.body.style.display = 'flex';
+document.body.style.flexDirection = 'column';
+document.body.style.justifyContent = 'center';
+document.body.style.alignItems = 'center';
+document.body.style.overflow = 'hidden'
 
 let gridSize = 0;
 
@@ -20,7 +25,6 @@ container.style.display = 'flex';
 container.style.flexDirection = 'column';
 
 // Outer container
-outerContainer.style.border = '2px solid red';
 outerContainer.style.width = '210px';
 outerContainer.style.height = '210px';
 
@@ -117,3 +121,77 @@ outerContainer.addEventListener("mouseover", (e) => {
 
 });
 
+// Create elements for information about the project
+const contentDiv = document.createElement('div');
+const headerDiv = document.createElement('div');
+const buttonDiv = document.createElement('div');
+
+const welcomeText = document.createElement('h1');
+const informationText = document.createElement('h3');
+const buttonInformationText = document.createElement('h3');
+const randomBtn = document.createElement('button');
+const darkenButton = document.createElement('button');
+
+// Add values to the elements
+welcomeText.textContent = 'Welcome to Etch-a-sketch!';
+informationText.textContent = "Move your mouse over the grid to create a drawing!";
+buttonInformationText.textContent = "Color modes:";
+randomBtn.textContent = "Random Colors";
+darkenButton.textContent = "Darkened Colors";
+// Add everything to the appropriate div
+headerDiv.appendChild(welcomeText);
+headerDiv.appendChild(informationText);
+headerDiv.appendChild(buttonInformationText);
+headerDiv.appendChild(buttonDiv);
+
+buttonDiv.appendChild(randomBtn);
+buttonDiv.appendChild(darkenButton);
+
+contentDiv.appendChild(headerDiv);
+contentDiv.appendChild(buttonDiv);
+contentDiv.appendChild(addBtn);
+contentDiv.appendChild(outerContainer);
+
+contentDiv.style.border = '2px solid rgba(255, 255, 255, 0.35)'
+
+// Add styling to the content container
+contentDiv.style.display = 'flex';
+contentDiv.style.gap = '28px'
+contentDiv.style.flexDirection = 'column';
+contentDiv.style.alignItems = 'center';
+contentDiv.style.textAlign = 'center';
+contentDiv.style.padding = '50px';
+contentDiv.style.borderRadius = '30px'
+
+// Add styling for the header
+headerDiv.style.color = 'white';
+headerDiv.style.display = 'flex';
+headerDiv.style.flexDirection = 'column';
+headerDiv.style.gap = '16px';
+
+// Add styling for the buttons
+randomBtn.style.padding = '7px'
+randomBtn.style.backgroundColor = 'rgba(107, 107, 107, 0.52)'
+randomBtn.style.color = 'white';
+randomBtn.style.border = '2px solid rgba(255, 255, 255, 0.35)'
+randomBtn.style.borderRadius = '6px'
+
+darkenButton.style.padding = '7px'
+darkenButton.style.backgroundColor = 'rgba(107, 107, 107, 0.52)'
+darkenButton.style.color = 'white';
+darkenButton.style.border = '2px solid rgba(255, 255, 255, 0.35)'
+darkenButton.style.borderRadius = '6px'
+
+
+addBtn.style.padding = '7px'
+addBtn.style.backgroundColor = 'rgba(107, 107, 107, 0.52)'
+addBtn.style.color = 'white';
+addBtn.style.border = '2px solid rgba(255, 255, 255, 0.35)'
+addBtn.style.borderRadius = '6px'
+
+buttonDiv.style.display = 'flex'
+buttonDiv.style.gap = '10px'
+
+
+
+document.body.appendChild(contentDiv)
